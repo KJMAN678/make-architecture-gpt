@@ -24,7 +24,7 @@
 | プロジェクト情報 | `project.yaml` | プロジェクト |
 | 機能一覧 | `features.md` | プロジェクト |
 | USDM | `requirements/REQ-001.yaml` など | 最上位の要求（配下の下位要求と仕様を含む） |
-| 画面モック | `mockups/login.html` など | 画面 |
+| 画面モック | `mockups/SCR-001.html` など | 画面 |
 | ロバストネス図 | `robustness/REQ-001.yaml` など | 最上位の要求（ユースケース） |
 | ER図の元になるテーブル定義 | `database/TBL-001.yaml` など | テーブル |
 
