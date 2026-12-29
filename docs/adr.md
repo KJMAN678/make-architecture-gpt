@@ -191,3 +191,23 @@ Web サーバーは対象ファイルごとにバージョンの照合から書�
 採用済み
 
 プロジェクト内の5つの設計工程をタブで切り替える。要求と画面モックを行き来したり、図から関連する仕様を開いたりできるようにする。タブ切り替えは表示上の操作として扱い、MCP の操作対象や保存済みのデータを変更しない。
+
+<a id="adr-020"></a>
+
+## ADR-020 公式 MCP Go SDK を継続利用し、更新の止まった依存を個別に評価する
+
+採用済み
+
+[公式 MCP Go SDK](https://github.com/modelcontextprotocol/go-sdk) と React Flow を引き続き使う。最終リリースから1年以上経過したライブラリは、上流の変更履歴、アプリで実行する処理、既知の問題、代替案の保守コストを確認して継続利用を判断する。
+
+2026年12月29日時点で、配布物に含まれる次の3件を個別に確認した。
+
+| 間接依存 | 現在の用途 | 再確認のタイミング |
+| --- | --- | --- |
+| [segmentio/asm](https://github.com/segmentio/asm) v1.2.1 | MCP SDK が `segmentio/encoding` 経由で JSON のキー検索などに使う | Go、MCP SDK、`segmentio/encoding` の更新時 |
+| [yosida95/uritemplate/v3](https://github.com/yosida95/uritemplate) v3.0.2 | MCP SDK の URI テンプレート照合に使う。現在のアプリはテンプレートを登録していない | MCP SDK の更新時、リソーステンプレート機能の導入前 |
+| [classcat](https://github.com/jorgebucaran/classcat) 5.0.5 | React Flow が図の CSS クラス名を組み立てる | `@xyflow/react` の更新時 |
+
+比較した [mark3labs/mcp-go v1.10.0](https://github.com/mark3labs/mcp-go/blob/v1.10.0/go.mod) では、`asm` は外れるが `uritemplate` が残り、`google/uuid` が加わる。標準入出力で動くサーバーを試作した結果、対象は同じ2件だった。SDK の移行と MCP ツールの互換性検証に見合う効果が小さいため、公式 SDK を維持する。
+
+アプリに影響する脆弱性や不具合が判明した場合は、次の更新を待たずに修正版の適用、該当機能の制限、依存の置き換えを検討する。

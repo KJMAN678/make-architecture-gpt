@@ -149,4 +149,13 @@ make e2e
 - WebKit でも確認する場合は、`make build` 後に `web/` で `npx playwright install webkit` と `npm run e2e -- --browser webkit` を実行します。`MAG_TEST_CHROME` は指定しません。
 - `MAG_HOME` で検証用アプリデータの保存先を分離できます。変更時は Web と MCP の両プロセスで同じ値を使います。ターミナルで設定した環境変数が Desktop に引き継がれない場合があるため、アプリの「MCP 接続設定」に表示される `env` も含めて設定してください。
 
+### 依存ライブラリの見直し
+
+最終リリースから1年以上経ったライブラリは、[ADR-020 の判断基準と再確認のタイミング](docs/adr.md#adr-020)に沿って個別に確認します。現在の3件がどのパッケージから使われているかは、ビルド後にリポジトリ直下で確認できます。
+
+```sh
+go mod why -m github.com/segmentio/asm github.com/yosida95/uritemplate/v3
+npm --prefix web explain classcat
+```
+
 [MIT License](LICENSE)
