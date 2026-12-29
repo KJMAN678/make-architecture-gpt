@@ -20,7 +20,7 @@ macOS で動作する設計支援 Web アプリです。ブラウザの5つの�
 
 ### ソースからビルドする場合
 
-macOS の Xcode Command Line Tools（C コンパイラと make）、Go 1.25 以上、Node.js 24 と npm を用意します。SQLite ドライバに cgo を使います。初回ビルドには依存パッケージを取得するためのネットワーク接続が必要です。
+macOS の Xcode Command Line Tools（C コンパイラと make）、Go 1.27.0 以上、Node.js 24 と npm を用意します。SQLite ドライバに cgo を使います。初回ビルドには依存パッケージを取得するためのネットワーク接続が必要です。
 
 ```sh
 git clone https://github.com/KJMAN678/make-architecture-gpt.git
