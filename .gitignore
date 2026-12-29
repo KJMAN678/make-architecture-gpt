@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Make Architecture GPT
+/make-architecture-gpt
+node_modules/
+*.tsbuildinfo
+/playwright-report/
+/test-results/
+.DS_Store
